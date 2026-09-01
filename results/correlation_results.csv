@@ -1,0 +1,3 @@
+"Method","Variable_X","Variable_Y","Estimate","Statistic","DF","P_Value","CI_Lower_95","CI_Upper_95","Interpretation"
+"Pearson","years_experience","salary_usd",0.466250295023379,37.2601299537301,4998,2.26174907994145e-268,0.444272841394559,0.48766691802953,"Moderate positive linear relationship"
+"Spearman","years_experience","salary_usd",0.429797092342885,11879226767.6875,NA,5.85009930937122e-224,NA,NA,"Moderate positive monotonic relationship"

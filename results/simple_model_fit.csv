@@ -1,0 +1,2 @@
+"Model","Formula","N","R_Squared","Adj_R_Squared","RSE","F_Statistic","F_df1","F_df2","F_p_value"
+"Simple Linear Regression","salary_usd ~ years_experience",5000,0.217389337609388,0.217232752843004,48987.5182068368,1388.31728416885,1,4998,2.2617490799412e-268

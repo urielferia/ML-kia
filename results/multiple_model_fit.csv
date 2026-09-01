@@ -1,0 +1,2 @@
+"Model","Formula","N","R_Squared","Adj_R_Squared","RSE","F_Statistic","F_df1","F_df2","F_p_value"
+"Multiple Linear Regression","salary_usd ~ years_experience + industry + company_size + employment_type + education_level + is_us_company + manages_people",5000,0.581530051271266,0.579764709984946,35893.464176235,329.41508578398,21,4978,0

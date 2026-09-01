@@ -1,0 +1,10 @@
+"Metric","Value"
+"Mean Residual",-2.90104615885411e-12
+"Residual SD",48982.6182300096
+"Residual Skewness",0.487053841072773
+"Residual Excess Kurtosis",0.540293642204492
+"Abs_Resid_vs_Fitted_r",0.297908444740003
+"Cooks_Cutoff_4_over_n",8e-04
+"Num_Influential_Points",305
+"Pct_Influential_Points",6.1
+"Max_Cooks_D",0.0110854074329079
