@@ -97,6 +97,7 @@ Raw CSV (data/raw/)
 | **7** | `07_model_comparison.png` | Dual-panel bar chart comparing $R^2$/Adjusted $R^2$ gains ($21.7\% \to 58.0\%$) and RSE reduction ($\$48,988 \to \$35,893$). |
 | **8** | `08_coefficient_plot.png` | Forest plot of all Multiple Regression coefficients with $95\%$ confidence interval whiskers indicating positive, negative, and non-significant predictors. |
 | **9** | `09_correlation_matrix.png` | Triangular Pearson correlation matrix heatmap across continuous variables highlighting key associations and collinearity checks. |
+| **10** | `10_simple_model_fit.png` | Dual-panel evaluation of the Simple Linear Regression model showing $R^2$/Adjusted $R^2$ variance breakdown ($21.74\%$ vs. $78.26\%$) and typical prediction error ($\text{RSE} = \$48,988$) vs. baseline standard deviation ($\sigma = \$55,369$). |
 
 ---
 
@@ -157,7 +158,8 @@ kia-final/
 │   ├── 06_salary_by_industry.png
 │   ├── 07_model_comparison.png
 │   ├── 08_coefficient_plot.png
-│   └── 09_correlation_matrix.png
+│   ├── 09_correlation_matrix.png
+│   └── 10_simple_model_fit.png
 │
 └── README.md                                  # Complete academic project documentation
 ```

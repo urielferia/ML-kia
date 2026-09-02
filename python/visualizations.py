@@ -11,14 +11,14 @@ from scipy import stats
 plt.style.use('seaborn-v0_8-whitegrid')
 plt.rcParams['font.family'] = 'DejaVu Sans'
 plt.rcParams['font.size'] = 11
-plt.rcParams['axes.titlesize'] = 14
+plt.rcParams['axes.titlesize'] = 13
 plt.rcParams['axes.titleweight'] = 'bold'
 plt.rcParams['axes.labelsize'] = 12
 plt.rcParams['axes.labelweight'] = 'bold'
 plt.rcParams['xtick.labelsize'] = 10
 plt.rcParams['ytick.labelsize'] = 10
 plt.rcParams['legend.fontsize'] = 10
-plt.rcParams['figure.titlesize'] = 16
+plt.rcParams['figure.titlesize'] = 15
 plt.rcParams['figure.titleweight'] = 'bold'
 
 PRIMARY_COLOR = '#1f77b4'
@@ -66,7 +66,7 @@ ax.annotate(
     fontsize=10
 )
 plt.tight_layout()
-plt.savefig('figures/01_salary_distribution.png')
+plt.savefig('figures/01_salary_distribution.png', bbox_inches='tight')
 plt.close()
 
 # 2. Scatterplot: Years of Experience vs Salary
@@ -107,7 +107,7 @@ ax.annotate(
 )
 ax.legend(loc='lower right', frameon=True, facecolor='white', framealpha=0.95)
 plt.tight_layout()
-plt.savefig('figures/02_experience_vs_salary_scatter.png')
+plt.savefig('figures/02_experience_vs_salary_scatter.png', bbox_inches='tight')
 plt.close()
 
 # 3. Residuals vs Fitted
@@ -140,7 +140,7 @@ ax.annotate(
 )
 ax.legend(loc='upper right', frameon=True, facecolor='white', framealpha=0.95)
 plt.tight_layout()
-plt.savefig('figures/03_residuals_vs_fitted.png')
+plt.savefig('figures/03_residuals_vs_fitted.png', bbox_inches='tight')
 plt.close()
 
 # 4. Normal Q-Q Plot
@@ -163,7 +163,7 @@ ax.annotate(
     fontsize=9.5
 )
 plt.tight_layout()
-plt.savefig('figures/04_qq_plot.png')
+plt.savefig('figures/04_qq_plot.png', bbox_inches='tight')
 plt.close()
 
 # 5. Salary by Experience Level
@@ -197,7 +197,7 @@ for i, level in enumerate(order_levels):
 ax.annotate("◆ White diamond indicates group mean", xy=(0.02, 0.94), xycoords='axes fraction',
             fontsize=10, fontstyle='italic', bbox=dict(boxstyle='round,pad=0.4', fc='white', ec='#ccc'))
 plt.tight_layout()
-plt.savefig('figures/05_salary_by_experience_level.png')
+plt.savefig('figures/05_salary_by_experience_level.png', bbox_inches='tight')
 plt.close()
 
 # 6. Mean Salary by Industry
@@ -238,11 +238,11 @@ ax.annotate(
     fontsize=9.5
 )
 plt.tight_layout()
-plt.savefig('figures/06_salary_by_industry.png')
+plt.savefig('figures/06_salary_by_industry.png', bbox_inches='tight')
 plt.close()
 
 # 7. Model Comparison
-fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 5.5), dpi=300)
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 5.8), dpi=300)
 models = ['Simple Linear Regression\n(Experience Only)', 'Multiple Linear Regression\n(7 Predictors, 21 Params)']
 r2_vals = [simple_fit['R_Squared'].values[0] * 100, multiple_fit['R_Squared'].values[0] * 100]
 adj_r2_vals = [simple_fit['Adj_R_Squared'].values[0] * 100, multiple_fit['Adj_R_Squared'].values[0] * 100]
@@ -282,9 +282,9 @@ ax2.annotate(
     bbox=dict(boxstyle='round,pad=0.5', fc=BG_ACCENT, ec='#cccccc'),
     fontsize=9.5
 )
-fig.suptitle('Figure 7: Performance & Fit Comparison Between Simple and Multiple Models', y=1.02)
-plt.tight_layout()
-plt.savefig('figures/07_model_comparison.png')
+fig.suptitle('Figure 7: Performance & Fit Comparison Between Simple and Multiple Models', y=0.98, fontsize=14, fontweight='bold')
+plt.tight_layout(rect=[0, 0, 1, 0.94])
+plt.savefig('figures/07_model_comparison.png', bbox_inches='tight')
 plt.close()
 
 # 8. Forest Plot of Multiple Regression Coefficients
@@ -353,7 +353,7 @@ legend_elements = [
 ]
 ax.legend(handles=legend_elements, loc='lower right', frameon=True, facecolor='white', framealpha=0.95)
 plt.tight_layout()
-plt.savefig('figures/08_coefficient_plot.png')
+plt.savefig('figures/08_coefficient_plot.png', bbox_inches='tight')
 plt.close()
 
 # 9. Correlation Matrix Heatmap
@@ -379,7 +379,6 @@ mat_data.index = [pretty_labels.get(c, c) for c in mat_data.index]
 mat_data.columns = [pretty_labels.get(c, c) for c in mat_data.columns]
 
 mask = np.triu(np.ones_like(mat_data, dtype=bool), k=1)
-
 cmap = sns.diverging_palette(220, 20, as_cmap=True)
 
 sns.heatmap(
@@ -402,5 +401,74 @@ ax.set_title('Figure 9: Pairwise Pearson Correlation Matrix (Continuous Variable
 plt.xticks(rotation=45, ha='right', fontsize=9.5)
 plt.yticks(rotation=0, fontsize=9.5)
 plt.tight_layout()
-plt.savefig('figures/09_correlation_matrix.png')
+plt.savefig('figures/09_correlation_matrix.png', bbox_inches='tight')
+plt.close()
+
+# 10. Simple Linear Regression Fit & Prediction Error Summary
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 5.8), dpi=300)
+
+r2_simple = simple_fit['R_Squared'].values[0] * 100
+adj_r2_simple = simple_fit['Adj_R_Squared'].values[0] * 100
+unexplained_var = 100.0 - r2_simple
+
+rse_simple = simple_fit['RSE'].values[0]
+sd_salary = df_clean['salary_usd'].std()
+
+# Panel 1: Explanatory Power (R², Adj R², and Total Variance breakdown)
+categories_p1 = ['R² (Variance Explained)', 'Adjusted R²', 'Unexplained Variance']
+values_p1 = [r2_simple, adj_r2_simple, unexplained_var]
+colors_p1 = ['#2980b9', '#3498db', '#bdc3c7']
+
+bars1 = ax1.bar(categories_p1, values_p1, color=colors_p1, width=0.55, edgecolor='white', linewidth=1.2)
+ax1.set_title('Explanatory Power of Simple Model\n(salary_usd ~ years_experience)', pad=12)
+ax1.set_ylabel('Percentage of Salary Variance (%)')
+ax1.set_ylim(0, 100)
+
+for bar in bars1:
+    h = bar.get_height()
+    ax1.annotate(f'{h:.2f}%',
+                 xy=(bar.get_x() + bar.get_width() / 2, h),
+                 xytext=(0, 4), textcoords="offset points",
+                 ha='center', va='bottom', fontweight='bold', fontsize=10.5)
+
+ax1.annotate(
+    "Key Takeaway:\nYears of experience alone accounts for\n21.74% of salary variation, leaving 78.26%\nto other factors (industry, education, etc.).",
+    xy=(0.05, 0.48), xycoords='axes fraction',
+    bbox=dict(boxstyle='round,pad=0.5', fc=BG_ACCENT, ec='#cccccc'),
+    fontsize=9.5
+)
+
+# Panel 2: Typical Prediction Error (RSE vs Baseline Std Dev)
+categories_p2 = ['Baseline Salary Std Dev (σ)', 'Residual Std Error (RSE)']
+values_p2 = [sd_salary, rse_simple]
+colors_p2 = ['#95a5a6', '#e74c3c']
+
+bars2 = ax2.bar(categories_p2, values_p2, color=colors_p2, width=0.48, edgecolor='white', linewidth=1.2)
+ax2.set_title('Typical Prediction Error (RSE)\nvs. Baseline Standard Deviation', pad=12)
+ax2.set_ylabel('Amount (USD)')
+ax2.get_yaxis().set_major_formatter(plt.FuncFormatter(lambda v, loc: f"${int(v):,}"))
+ax2.set_ylim(0, 68000)
+
+for bar in bars2:
+    h = bar.get_height()
+    ax2.annotate(f'${h:,.0f}',
+                 xy=(bar.get_x() + bar.get_width() / 2, h),
+                 xytext=(0, 4), textcoords="offset points",
+                 ha='center', va='bottom', fontweight='bold', fontsize=10.5)
+
+pct_error_reduction = ((sd_salary - rse_simple) / sd_salary) * 100
+ax2.annotate(
+    f"Model Error Assessment:\n"
+    f"• Typical Prediction Error (RSE): ${rse_simple:,.2f}\n"
+    f"• Baseline Standard Dev (σ): ${sd_salary:,.2f}\n"
+    f"• Standard Error Reduction: {pct_error_reduction:.1f}%\n"
+    f"• ANOVA F(1, 4998) = {simple_fit['F_Statistic'].values[0]:,.2f} (p < 0.001)",
+    xy=(0.05, 0.44), xycoords='axes fraction',
+    bbox=dict(boxstyle='round,pad=0.5', fc=BG_ACCENT, ec='#cccccc'),
+    fontsize=9.5
+)
+
+fig.suptitle('Figure 10: Simple Linear Regression Fit & Prediction Error Assessment', y=0.98, fontsize=14, fontweight='bold')
+plt.tight_layout(rect=[0, 0, 1, 0.94])
+plt.savefig('figures/10_simple_model_fit.png', bbox_inches='tight')
 plt.close()

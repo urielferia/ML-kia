@@ -34,5 +34,3 @@ audit_df <- data.frame(
 
 write.csv(audit_df, "results/export_manifest.csv", row.names = FALSE)
 
-cat(sprintf("[09 Export Validation] Verified %d/%d analytical result files successfully in results/\n",
-            sum(audit_df$Exists), length(expected_files)))

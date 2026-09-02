@@ -83,6 +83,38 @@ anova_df <- data.frame(
 )
 write.csv(anova_df, "results/anova_nested_comparison.csv", row.names = FALSE)
 
+# Format & Print Equations
+coef_s <- coef(model_simple)
+coef_m <- coef(model_multiple)
+
+cat(" SIMPLE LINEAR REGRESSION EQUATION:\n")
+cat(sprintf("Salary = $%.2f + $%.2f * (years_experience)\n\n",
+            coef_s["(Intercept)"], coef_s["years_experience"]))
+
+cat(" MULTIPLE LINEAR REGRESSION EQUATION:\n")
+cat(sprintf("Salary = $%.2f\n", coef_m["(Intercept)"]))
+cat(sprintf("         + $%.2f * (years_experience)\n", coef_m["years_experience"]))
+cat(sprintf("         %s $%.2f * (industryConsulting)\n", ifelse(coef_m["industryConsulting"] >= 0, "+", "-"), abs(coef_m["industryConsulting"])))
+cat(sprintf("         %s $%.2f * (industryEducation)\n", ifelse(coef_m["industryEducation"] >= 0, "+", "-"), abs(coef_m["industryEducation"])))
+cat(sprintf("         %s $%.2f * (industryEnergy)\n", ifelse(coef_m["industryEnergy"] >= 0, "+", "-"), abs(coef_m["industryEnergy"])))
+cat(sprintf("         %s $%.2f * (industryFinance)\n", ifelse(coef_m["industryFinance"] >= 0, "+", "-"), abs(coef_m["industryFinance"])))
+cat(sprintf("         %s $%.2f * (industryGovernment)\n", ifelse(coef_m["industryGovernment"] >= 0, "+", "-"), abs(coef_m["industryGovernment"])))
+cat(sprintf("         %s $%.2f * (industryHealthcare)\n", ifelse(coef_m["industryHealthcare"] >= 0, "+", "-"), abs(coef_m["industryHealthcare"])))
+cat(sprintf("         %s $%.2f * (industryManufacturing)\n", ifelse(coef_m["industryManufacturing"] >= 0, "+", "-"), abs(coef_m["industryManufacturing"])))
+cat(sprintf("         %s $%.2f * (industryMedia)\n", ifelse(coef_m["industryMedia"] >= 0, "+", "-"), abs(coef_m["industryMedia"])))
+cat(sprintf("         %s $%.2f * (industryRetail)\n", ifelse(coef_m["industryRetail"] >= 0, "+", "-"), abs(coef_m["industryRetail"])))
+cat(sprintf("         %s $%.2f * (company_sizeS)\n", ifelse(coef_m["company_sizeS"] >= 0, "+", "-"), abs(coef_m["company_sizeS"])))
+cat(sprintf("         %s $%.2f * (company_sizeL)\n", ifelse(coef_m["company_sizeL"] >= 0, "+", "-"), abs(coef_m["company_sizeL"])))
+cat(sprintf("         %s $%.2f * (employment_typeContract)\n", ifelse(coef_m["employment_typeContract"] >= 0, "+", "-"), abs(coef_m["employment_typeContract"])))
+cat(sprintf("         %s $%.2f * (employment_typeFreelance)\n", ifelse(coef_m["employment_typeFreelance"] >= 0, "+", "-"), abs(coef_m["employment_typeFreelance"])))
+cat(sprintf("         %s $%.2f * (employment_typePart-time)\n", ifelse(coef_m["employment_typePart-time"] >= 0, "+", "-"), abs(coef_m["employment_typePart-time"])))
+cat(sprintf("         %s $%.2f * (education_levelBootcamp)\n", ifelse(coef_m["education_levelBootcamp"] >= 0, "+", "-"), abs(coef_m["education_levelBootcamp"])))
+cat(sprintf("         %s $%.2f * (education_levelMasters)\n", ifelse(coef_m["education_levelMasters"] >= 0, "+", "-"), abs(coef_m["education_levelMasters"])))
+cat(sprintf("         %s $%.2f * (education_levelPhD)\n", ifelse(coef_m["education_levelPhD"] >= 0, "+", "-"), abs(coef_m["education_levelPhD"])))
+cat(sprintf("         %s $%.2f * (education_levelSelf-taught)\n", ifelse(coef_m["education_levelSelf-taught"] >= 0, "+", "-"), abs(coef_m["education_levelSelf-taught"])))
+cat(sprintf("         + $%.2f * (is_us_company)\n", coef_m["is_us_company"]))
+cat(sprintf("         + $%.2f * (manages_people)\n\n", coef_m["manages_peopleTRUE"]))
+
 cat(sprintf("[08 Comparison] R2: %.4f -> %.4f | RSE: $%.2f -> $%.2f | Nested ANOVA F = %.2f (p = %.2e)\n",
             summary_s$r.squared, summary_m$r.squared, summary_s$sigma, summary_m$sigma,
             nested_anova$F[2], nested_anova$`Pr(>F)`[2]))
